@@ -1,0 +1,87 @@
+<main class="foundation">
+  <header>
+    <h1>My App — Verificação da Fundação</h1>
+    <p>Sprint 0: dados locais cifrados (SQLite/OPFS) e sincronização simulada.</p>
+  </header>
+
+  @if (persistente() === false) {
+    <p class="alerta" role="alert">
+      ⚠ Os dados <strong>NÃO estão sendo persistidos</strong> (modo memória) — tudo se perde ao
+      recarregar. A persistência exige <strong>uma única aba</strong> do app aberta. Feche as
+      demais abas/janelas do App e recarregue esta página.
+    </p>
+  }
+
+  <section aria-labelledby="ambiente-titulo">
+    <h2 id="ambiente-titulo">Ambiente</h2>
+    <ul>
+      <li>
+        Cross-origin isolation:
+        <strong>{{ isolated() ? 'ativo' : 'inativo' }}</strong>
+        <small>(não exigido pela VFS SAHPool)</small>
+      </li>
+      <li>
+        Persistência:
+        <strong>
+          @if (persistente() === null) {
+            não inicializada
+          } @else {
+            {{ persistente() ? 'OPFS (persistente)' : 'memória (fallback)' }}
+          }
+        </strong>
+      </li>
+      <li>
+        Armazenamento persistente (anti-evicção):
+        <strong>
+          @if (armazenamentoPersistente() === null) {
+            —
+          } @else {
+            {{ armazenamentoPersistente() ? 'sim' : 'não (best-effort)' }}
+          }
+        </strong>
+      </li>
+      <li>
+        Usuários persistidos no banco:
+        <strong>{{ totalUsuarios() === null ? '—' : totalUsuarios() }}</strong>
+        <small>(recarregue com F5 — este número deve se manter/crescer, provando a persistência)</small>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="acoes-titulo">
+    <h2 id="acoes-titulo">Verificação ponta a ponta</h2>
+
+    <div class="acoes">
+      <button type="button" (click)="executar()" [disabled]="executando()">
+        {{ executando() ? 'Executando…' : 'Rodar verificação' }}
+      </button>
+      <button type="button" (click)="exportar()" [disabled]="executando()">
+        Exportar base (.sqlite3)
+      </button>
+      @if (armazenamentoPersistente() === false) {
+        <button type="button" (click)="reativarPersistencia()" [disabled]="executando()">
+          Reativar armazenamento persistente
+        </button>
+      }
+    </div>
+
+    @if (acao(); as a) {
+      <p
+        class="acao-msg"
+        [class.acao-erro]="a.erro"
+        [attr.role]="a.erro ? 'alert' : 'status'"
+        aria-live="polite"
+      >
+        {{ a.texto }}
+      </p>
+    }
+
+    @if (log().length) {
+      <ol class="log" aria-live="polite">
+        @for (linha of log(); track $index) {
+          <li>{{ linha }}</li>
+        }
+      </ol>
+    }
+  </section>
+</main>

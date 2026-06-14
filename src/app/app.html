@@ -1,0 +1,16 @@
+@if (tabLock.isPrimary() === false) {
+  <main class="bloqueio-aba" role="alert">
+    <h1>App já está aberto</h1>
+    <p>
+      O aplicativo já está em uso em <strong>outra aba ou janela</strong> deste
+      navegador. Para proteger os dados, ele funciona em apenas uma aba por vez.
+    </p>
+    <p>
+      Feche as outras abas do App e clique em recarregar. Esta página
+      também será liberada automaticamente assim que a outra aba for fechada.
+    </p>
+    <button type="button" (click)="recarregar()">Recarregar</button>
+  </main>
+} @else {
+  <router-outlet />
+}

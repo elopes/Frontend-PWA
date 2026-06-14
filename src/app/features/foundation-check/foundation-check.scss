@@ -1,0 +1,108 @@
+:host {
+  display: block;
+  color: #1a1a1a;
+}
+
+.foundation {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem;
+}
+
+section {
+  margin-top: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.35rem;
+}
+
+small {
+  color: #555;
+}
+
+/* Grupo de ações: botões espaçados e responsivos (não mais "colados"). */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: #1a1a1a;
+  background: #f2f2f2;
+  border: 1px solid #b8b8b8;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e6e6e6;
+}
+
+button:focus-visible {
+  outline: 2px solid #1565c0;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* Mensagens (estado/erro) — usadas com role=status / role=alert. */
+.acao-msg {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #b8d4f0;
+  border-left-width: 0.35rem;
+  border-radius: 4px;
+  background: #eef5fd;
+}
+
+.acao-erro {
+  border-color: #b00020;
+  background: #fdecea;
+  color: #5f1412;
+}
+
+.alerta {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid #b00020;
+  border-left-width: 0.4rem;
+  border-radius: 4px;
+  background: #fdecea;
+  color: #5f1412;
+}
+
+.log {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+
+.log li {
+  margin-bottom: 0.25rem;
+}
